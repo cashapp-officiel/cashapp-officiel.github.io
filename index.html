@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CASH APP</title>
+<style>
+:root{--bg:#f2f5fb;--card:#fff;--text:#0f1b33;--muted:#5a6a85;--accent:#14437a;--accent-t:#fff;--border:#d9e0f0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1420;--card:#162235;--text:#e8eef8;--muted:#93a4bd;--accent:#1c6ba8;--accent-t:#0c1420;--border:#25344b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1420;--card:#162235;--text:#e8eef8;--muted:#93a4bd;--accent:#1c6ba8;--accent-t:#0c1420;--border:#25344b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+.logo span{background:var(--accent);color:var(--accent-t);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:22px}
+h1{margin:0;font-size:26px;letter-spacing:1px}
+.tag{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{font-size:19px;margin:0 0 16px}
+button{width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;border:2px solid var(--accent);margin-top:10px}
+.pri{background:var(--accent);color:var(--accent-t)}
+.sec{background:transparent;color:var(--accent)}
+.back{background:none;border:none;color:var(--muted);font-weight:500;margin-top:8px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:var(--bg);color:var(--text)}
+.phone{display:flex;gap:8px}.phone span{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);white-space:nowrap}
+.err{color:#d33;font-size:14px;min-height:18px;margin:10px 0 0}
+.ok{text-align:center}.ok b{color:var(--accent)}
+.card[data-v=login] .logo,.card[data-v=login] .tag,.card[data-v=signup] .logo,.card[data-v=signup] .tag{display:none}
+.card[data-v=login],.card[data-v=signup]{padding:0;overflow:hidden}
+.sh{background:linear-gradient(160deg,#0a2144,#14437a);color:#fff;text-align:center;padding:28px 20px 34px}
+.sh .ic{width:70px;height:70px;border-radius:20px;background:#fff;margin:0 auto 12px;display:grid;place-items:center;font-size:36px;color:#14437a;font-weight:800}
+.sh h2{margin:0;letter-spacing:2px;font-size:22px;text-transform:uppercase}.sh p{margin:6px 0 0;opacity:.85}
+.fb{padding:6px 22px 24px}
+.fb label{text-transform:uppercase;letter-spacing:1px;font-size:12px;font-weight:700}
+.fb input,.fb select{border-radius:14px;border-width:2px;padding:14px}
+.pw{position:relative}.pw input{padding-right:50px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;background:none;border:none;font-size:18px}
+.sec-box{border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:18px}
+.fb label.chk{display:flex;gap:12px;align-items:center;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-size:15px;color:var(--text)}
+.chk input{width:26px;height:26px;flex:none;padding:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+body:has(.card[data-v=signup]){background:#f2f5fb;align-items:flex-start;padding:0 0 28px}
+.card[data-v=signup]{background:transparent;border:none;max-width:440px;overflow:visible;--card:#fff;--text:#0f1b33;--muted:#5a6a85;--border:#d9e0f0;--bg:#f3f6fd;color-scheme:light;color:#0f1b33}
+.su-h{background:linear-gradient(160deg,#0a2144,#1c6ba8);color:#fff;text-align:center;padding:30px 20px 64px;border-radius:0 0 36px 36px}
+.su-logo{width:96px;height:96px;border-radius:28px;background:#fff;margin:0 auto 18px;display:grid;place-items:center;font-size:54px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.su-h h2{margin:0;font-size:28px;letter-spacing:3px;text-transform:uppercase}.su-h p{margin:8px 0 0;font-size:18px}
+.su-p{background:#fff;border-radius:28px;margin:-34px 14px 0;padding:18px 20px 22px;box-shadow:0 8px 28px rgba(15,40,90,.12)}
+.su-p label{text-transform:uppercase;letter-spacing:1.5px;font-size:13px;font-weight:700;color:#5a6a85;margin:16px 0 8px}
+.su-p input,.su-p select{background:#f3f6fd;border:2px solid #d9e0f0;border-radius:18px;padding:16px;font-size:17px;color:#0f1b33}
+.su-p .pw input{padding-right:54px}
+.su-sec{background:#f3f6fd;border:1px solid #d9e0f0;border-radius:20px;padding:14px;margin-top:22px}
+.su-sh{display:flex;align-items:center;gap:12px}
+.su-ic{width:52px;height:52px;border-radius:16px;background:#e3ebf7;display:grid;place-items:center;font-size:28px;flex:none}
+.su-st{flex:1}.su-st small{display:block;font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5a6a85}.su-st b{font-size:17px}
+.su-req{color:#d99a0b;font-weight:700;font-size:14px}
+.su-p label.su-chk{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #d9e0f0;border-radius:18px;padding:14px;margin:12px 0 8px;text-transform:none;letter-spacing:0;font-size:15px;color:#0f1b33;cursor:pointer}
+.su-chk input{appearance:none;-webkit-appearance:none;width:44px;height:44px;flex:none;padding:0;border:3px solid #5a6a85;border-radius:12px;background:#fff;display:grid;place-items:center}
+.su-p .su-chk input:checked{background:#14437a;border-color:#14437a}
+.su-chk input:checked::after{content:"✓";color:#fff;font-size:26px}
+.su-ct{flex:1;display:flex;flex-direction:column;gap:4px}.su-ct b{font-size:17px}.su-ct span{color:#5a6a85;font-size:15px;font-weight:400}
+.su-chk em{font-style:normal;color:#14437a;font-weight:700;font-size:14px;text-align:right;max-width:90px}
+.su-ft{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5a6a85}
+.su-btn{background:#14437a;border-color:#14437a;color:#fff;border-radius:18px;padding:18px;font-size:19px;margin-top:16px}
+.su-btn:disabled{background:#8aa0bd;border-color:#8aa0bd;opacity:1}
+.su-p .err{color:#c2410c;font-weight:700;font-size:19px;text-align:center}
+.su-lnk{background:none;border:none;color:#5a6a85;font-size:17px;font-weight:500;margin-top:4px}
+.su-lnk u{color:#14437a;font-weight:700}.su-back{font-size:14px}
+#pop{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.pbox{width:100%;max-width:420px;background:#fff;color:#0f1b33;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ph{background:linear-gradient(135deg,#119a6c,#25d366);color:#fff;text-align:center;padding:28px 16px 22px}
+.pe{font-size:58px;line-height:1}.ph h3{margin:10px 0 0;font-size:22px}
+.pb{padding:20px 18px 22px;text-align:center}.pb h4{margin:0 0 8px;font-size:19px}.pb p{margin:0 0 16px;color:#5a6a85;line-height:1.5}
+.pb button{border:none;border-radius:18px;padding:16px;font-size:17px;color:#fff;margin-top:10px}
+.pb a{display:block;text-decoration:none;border-radius:18px;padding:16px;font-size:17px;font-weight:600;color:#fff;margin-top:10px}
+.pwa{background:#25d366}.ptg{background:#229ed9}.ppl{background:#64748b}
+.pb .pn{margin:10px 0 0;color:#c2410c;font-weight:600}
+body:has(.card[data-v=app]){background:#f2f5fb;align-items:flex-start;padding:0}
+.card[data-v=app]{background:transparent;border:none;max-width:480px;padding:10px 8px 100px;overflow:visible;color:#0f1b33}
+.card[data-v=app] .logo,.card[data-v=app] .tag{display:none}
+.ap-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ap-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f2c14e,#c98a12);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:none}
+.ap-hi{flex:1;min-width:0}.ap-hi small{display:block;color:#5a6a85;font-size:16px}.ap-hi b{font-size:21px;display:block;overflow:hidden;text-overflow:ellipsis}
+.ap-on{background:#12b81a;color:#fff;font-weight:700;border-radius:999px;padding:8px 14px;font-size:15px}
+.ap-bal{position:relative;background:linear-gradient(135deg,#14437a,#1c6ba8);color:#fff;border-radius:24px;padding:26px 24px;box-shadow:0 12px 28px rgba(20,67,122,.3);margin-bottom:16px}
+.ap-bal small{letter-spacing:2px;opacity:.85;font-size:14px}
+.ap-amt{font-size:46px;font-weight:800;margin-top:14px}.ap-amt em{font-size:22px;font-style:normal;opacity:.85;font-weight:700}
+.ap-eye{position:absolute;top:18px;right:18px;width:auto;margin:0;padding:12px 18px;background:rgba(255,255,255,.2);border:none;border-radius:16px;font-size:20px}
+.ap-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.ap-tiles button{background:#fff;color:#0f1b33;border:1px solid #e3e9f3;border-radius:20px;margin:0;padding:18px 6px;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:100px}
+.ap-tiles span{font-size:24px}
+.ap-bonus{background:linear-gradient(135deg,#f2c14e,#e0a420);border-radius:24px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#0f1b33}
+.ap-bonus b{font-size:23px;display:block}.ap-bonus small{font-size:15px}
+.ap-bonus button{width:auto;margin:0;background:#0a2144;border:none;color:#fff;border-radius:16px;padding:16px 22px;font-size:17px}
+.ap-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.ap-stats div{background:#fff;border:1px solid #e3e9f3;border-radius:22px;padding:22px 10px;text-align:center}
+.ap-stats b{display:block;font-size:34px;color:#14437a}.ap-stats span{color:#5a6a85;font-size:16px}
+.ap-card{background:#fff;border:1px solid #e3e9f3;border-radius:22px;padding:20px;margin-bottom:16px;font-size:17px;line-height:1.6;color:#5a6a85}
+.ap-card b{color:#0f1b33}
+.ap-out{background:#d33;border-color:#d33;color:#fff}
+.nv{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e9f3;display:flex;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.nv button{flex:1;width:auto;margin:0;border:none;background:transparent;border-radius:14px;padding:6px 2px;font-size:11px;font-weight:700;color:#34527e;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nv button span{font-size:26px;line-height:1.1}.nv button.on{background:#e3ebf7;color:#14437a}
+.qh{margin:4px 0 14px;font-size:30px;color:#0f1b33}
+.qm{color:#5a6a85;font-size:16px;margin-bottom:12px}.qt{font-size:23px;font-weight:700;color:#0f1b33;line-height:1.4;min-height:80px}
+.qo{display:block;width:100%;text-align:left;background:#fff;color:#0f1b33;border:2px solid #d9e0f0;border-radius:22px;padding:20px;margin:0 0 12px;font-size:20px;font-weight:700}
+.qo:disabled{opacity:1}.qo.ok{background:#16803d;border-color:#16803d;color:#fff}.qo.no{background:#c42339;border-color:#c42339;color:#fff}.qo.dim{opacity:.55;background:#f3f6fd}
+.qfb{font-weight:800;font-size:21px;line-height:1.35;margin-top:14px}.qfb.g{color:#16803d}.qfb.r{color:#c42339}
+.qn{background:#14437a;border-color:#14437a;color:#fff;border-radius:22px;padding:18px;font-size:20px}
+.hc{background:#fff;border:1px solid #e3e9f3;border-radius:28px;padding:6px 20px}
+.hr{padding:14px 0;border-bottom:1px solid #e3e9f3;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#0f1b33}
+.hr:last-child{border-bottom:none}
+.ap-demo{margin-top:12px;font-size:13px;opacity:.85}
+.hr b{display:block;font-size:19px;font-weight:400}.hr small{color:#5a6a85;font-size:14px}
+.gp{color:#0f9d3a;font-weight:800;font-size:20px;white-space:nowrap}.gz{color:#5a6a85;font-weight:700;white-space:nowrap}
+.eq-hero{background:linear-gradient(135deg,#0a2144,#1c6ba8);color:#fff;border-radius:26px;padding:26px 24px;margin-bottom:16px}.eq-hero h2{margin:0;font-size:30px;letter-spacing:2px}.eq-hero p{margin:8px 0 0;font-size:20px}
+.eqc{padding:20px}.eqh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.eqh b{font-size:21px;color:#0f1b33}.eqi{width:56px;height:56px;border-radius:16px;background:#e3ebf7;display:grid;place-items:center;font-size:28px}
+.eqlink{background:#f3f6fd;border:1px solid #d9e0f0;border-radius:16px;padding:14px;font-size:16px;word-break:break-all;color:#5a6a85;user-select:all;margin-bottom:14px}
+.eqb{display:flex;gap:12px}.eqb button{margin:0}.eqg{background:#16803d;border-color:#16803d;color:#fff;border-radius:22px;padding:18px;font-size:20px}
+.eqm{margin:10px 0 0;color:#5a6a85;font-size:15px}
+.cmsgs{min-height:40vh;padding-bottom:70px}
+.cm{max-width:80%;padding:10px 14px;border-radius:18px;margin:8px 0;font-size:16px;line-height:1.4;word-break:break-word}
+.cm.me{margin-left:auto;background:#14437a;color:#fff}.cm.ot{background:#fff;border:1px solid #e3e9f3;color:#0f1b33}
+.cm small{display:block;opacity:.7;font-size:12px;margin-top:4px}.cm img{max-width:100%;border-radius:12px;display:block}
+.chatbar{display:flex;gap:8px;align-items:center}
+.chatbar input{margin:0;border:2px solid #d9e0f0;border-radius:22px;padding:14px 16px;font-size:17px;background:#fff;color:#0f1b33}
+.chatbar button{margin:0;width:auto}.csend{background:#14437a;border-color:#14437a;color:#fff;border-radius:20px;padding:14px 20px;font-size:18px}
+.clip{background:none;border:none;font-size:26px;padding:6px}
+.cb-fix{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;padding:8px 10px;background:#f2f5fb;z-index:4}
+.adt{display:flex;gap:8px;margin-bottom:12px}.adt button{margin:0;padding:10px;font-size:14px;color:var(--accent);background:transparent}.adt button.on{background:var(--accent);color:var(--accent-t)}
+.pf{padding:20px}.pf-h{display:flex;align-items:center;gap:16px}.pf-av{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#f2c14e,#c98a12);color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center;flex:none}
+.pf-h small{display:block;color:#5a6a85;font-size:19px}.pf-h b{font-size:28px;color:#0f1b33;display:block}
+.pf-i{color:#5a6a85;font-size:19px;line-height:1.5;margin:18px 0 8px;word-break:break-word}
+.pf-b{display:block;width:100%;text-align:center;text-decoration:none;border:none;border-radius:22px;padding:22px 10px;font-size:21px;font-weight:700;color:#fff;margin:14px 0 0}
+.pf-nm{background:#14437a}.pf-wa{background:#25d366}.pf-tg{background:#229ed9}.pf-out{background:#64748b}
+#pf-edit input{background:#f3f6fd;border:2px solid #d9e0f0;border-radius:16px;padding:14px;font-size:18px;color:#0f1b33}.pf-no{background:#64748b;border-color:#64748b;color:#fff;border-radius:22px;margin:0;padding:18px}
+.rc{display:block;width:100%;text-align:left;background:#f3f6fd;color:#0f1b33;border:1px solid #d9e0f0;border-radius:26px;padding:22px 20px;margin:0 0 12px;font-size:22px;font-weight:700}
+#rsheet{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end}
+.rs-bg{position:absolute;inset:0;background:rgba(10,20,30,.55)}
+.rs-box{position:relative;background:#fff;border-radius:26px 26px 0 0;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow-y:auto;max-width:480px;width:100%;margin:0 auto}
+.rc.sel{background:#a3d9f2;border-color:#a3d9f2;color:#14507a}
+.rs-close{background:#64748b;border-color:#64748b;color:#fff;border-radius:22px;padding:20px;font-size:21px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#0f1b33;color:#fff;padding:16px 22px;border-radius:20px;max-width:80%;text-align:center;font-size:20px;line-height:1.35;z-index:70}
+.ast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.ast div{border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center}
+.ast b{display:block;font-size:26px;color:var(--accent)}.ast span{font-size:12px;color:var(--muted)}
+.ast-days{margin:6px 0 14px}.sd{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 2px;font-size:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.opt b{display:block;font-size:16px}.opt small{color:var(--muted);font-size:13px}
+.tg{width:64px!important;height:34px;flex:none;border-radius:999px;border:none!important;background:#8aa0bd;position:relative;margin:0!important;padding:0!important}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:#16803d}.tg.on::after{left:34px}
+.adset{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.adset b{display:block}.adset small{color:var(--muted)}.adset button{width:auto;margin:0;padding:10px 16px;font-size:14px}
+.bdg{position:absolute;top:8px;right:8px;background:#d33;color:#fff;border-radius:999px;min-width:24px;height:24px;padding:0 6px;display:grid;place-items:center;font-size:13px!important;font-weight:800}
+.msgbn{background:var(--accent);color:var(--accent-t);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-weight:700;cursor:pointer}
+#auto-text{width:100%;margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:12px;font:inherit;background:var(--bg);color:var(--text)}
+.pf-adm{background:#f2c14e;color:#0a2144}
+[hidden]{display:none!important}
+.row{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.5;word-break:break-word}
+.row b{font-size:15px}.row button{width:auto;padding:4px 10px;font-size:13px;margin:6px 0 0;color:#d33;border-color:#d33;background:transparent}
+.card:has(#admin:not([hidden])){max-width:640px}
+.card:has(#app:not([hidden])){max-width:560px}
+#app:not([hidden]){display:flex;flex-direction:column}
+.tabs{order:2;display:flex;gap:6px;margin-top:18px;padding-top:12px;border-top:1px solid var(--border)}
+#app .back{order:3}
+.hero{background:linear-gradient(135deg,#0a2144,#14437a);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.hs{font-size:13px;opacity:.8;letter-spacing:.5px}.hn{font-size:20px;font-weight:700}
+.bal{font-size:32px;font-weight:700}.eye{width:auto!important;padding:0 6px!important;margin:0!important;background:none!important;border:none!important;font-size:18px!important}
+.acts{display:flex;gap:10px;margin-top:14px}.acts button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);margin:0;padding:12px}
+.ban{background:var(--accent);color:var(--accent-t);border-radius:12px;padding:12px;font-weight:600;margin-top:12px}
+.tabs button{width:auto;flex:1 1 0;padding:8px 4px;font-size:12px;margin:0;border:none;border-radius:10px;color:var(--muted);background:transparent}
+.tabs button.on{background:var(--accent);color:var(--accent-t)}
+.tp p{color:var(--muted);line-height:1.6}
+.tp .box{border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px;line-height:1.6;word-break:break-word}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><span>$</span><h1>CASH APP</h1></div>
+  <p class="tag">Envoyez et recevez de l’argent facilement</p>
+
+  <section id="home">
+    <button class="pri" onclick="show('login')">Se connecter</button>
+    <button class="sec" onclick="show('signup')">Créer un compte</button>
+    <button id="adm" class="pri" onclick="openAdmin()" hidden>👑 Espace administrateur</button>
+    <p class="err" id="stat"></p>
+  </section>
+
+  <section id="login" hidden>
+    <div class="sh"><div class="ic">$</div><h2>Se connecter</h2><p>Bon retour sur CASH APP</p></div>
+    <form class="fb" onsubmit="return go2(event,'login')" novalidate>
+      <label for="l-id">Adresse email</label>
+      <input id="l-id" autocomplete="username" placeholder="votre@email.com">
+      <label for="l-pw">Mot de passe</label>
+      <div class="pw"><input id="l-pw" type="password" autocomplete="current-password" placeholder="Votre mot de passe"><button type="button" onclick="eye2('l-pw')">👁</button></div>
+      <p class="err" id="l-err"></p>
+      <button class="pri" type="submit">Connexion →</button>
+      <button class="back" type="button" onclick="show('signup')">Pas de compte ? <u>Créer un compte</u></button>
+      <button class="back" type="button" onclick="show('home')">← Retour</button>
+    </form>
+  </section>
+
+  <section id="signup" class="su" hidden>
+    <div class="su-h"><div class="su-logo">🌍</div><h2>Crée un compte</h2><p>Rejoignez CASH APP</p></div>
+    <form class="su-p" onsubmit="return go2(event,'signup')" novalidate>
+      <label for="s-nom">Nom complet</label>
+      <input id="s-nom" autocomplete="name" placeholder="Votre nom complet">
+      <label for="s-mail">Adresse email</label>
+      <input id="s-mail" type="email" autocomplete="email" placeholder="votre@email.com">
+      <label for="s-pays">Pays</label>
+      <select id="s-pays" onchange="dial()">
+        <option value="">Choisir un pays</option></select>
+      <span id="code" hidden>+</span>
+      <label for="s-num">Numéro de téléphone</label>
+      <input id="s-num" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 678">
+      <label for="s-pw">Mot de passe</label>
+      <div class="pw"><input id="s-pw" type="password" autocomplete="new-password" placeholder="Créez un mot de passe"><button type="button" onclick="eye2('s-pw')">👁️</button></div>
+      <label for="s-pw2">Confirmer le mot de passe</label>
+      <div class="pw"><input id="s-pw2" type="password" autocomplete="new-password" placeholder="Répétez votre mot de passe"><button type="button" onclick="eye2('s-pw2')">👁️</button></div>
+      <div class="su-sec">
+        <div class="su-sh"><div class="su-ic">🔐</div><div class="su-st"><small>PROTECTION DU COMPTE</small><b>Vérification de sécurité</b></div><span class="su-req">● Requise</span></div>
+        <label class="su-chk" for="s-human"><input type="checkbox" id="s-human" onchange="chk()"><div class="su-ct"><b>Confirmez que vous êtes bien humain</b><span>Un contrôle rapide protège votre inscription.</span></div><em>Cliquer pour continuer</em></label>
+        <div class="su-ft"><span>🛡️ Contrôle respectueux de votre vie privée</span><span>CASH APP</span></div>
+      </div>
+      <button class="su-btn" id="s-btn" type="submit" disabled>Créer mon compte →</button>
+      <p class="err" id="s-err">Veuillez valider la vérification pour continuer</p>
+      <button class="su-lnk" type="button" onclick="show('login')">Déjà un compte ? <u>Se connecter</u></button>
+      <button class="su-lnk su-back" type="button" onclick="show('home')">← Retour</button>
+    </form>
+  </section>
+
+  <section id="app" class="ap" hidden>
+    <div class="ap-top"><div class="ap-av" id="av">?</div><div class="ap-hi"><small>Bonjour</small><b id="hn"></b></div><span class="ap-on" id="ap-st">● Actif</span></div>
+    <div class="ap-bal"><button class="ap-eye" onclick="eye()">👁️</button><small>SOLDE DISPONIBLE</small><div class="ap-amt"><span id="bal">0</span> <em>FCFA</em></div></div>
+
+    <div id="t-home" class="tp">
+      <div class="msgbn" id="msgbn" hidden onclick="openChat()">💬 <span id="msgn"></span></div>
+      <div class="ap-tiles">
+        <button onclick="openChat()" style="position:relative"><span class="bdg" id="bdg" hidden>0</span><span>💬</span>Communauté CASH APP</button>
+        <button onclick="openRetrait()"><span>📥</span>Retrait</button>
+        <button onclick="tab('t-trav')"><span>💼</span>Travaux</button>
+      </div>
+      <div class="ap-bonus"><div><b>Bonus du jour</b><small id="bsub">300 – 800 FCFA · une fois par jour</small></div><button id="bbtn" onclick="collect()">Collecter</button></div>
+      <div class="ap-stats"><div><b id="pts">0</b><span>Bonnes réponses</span></div><div><b id="days">0</b><span>Gains (FCFA)</span></div></div>
+      <div class="ap-card"><b>Explorez la riche histoire du continent :</b> Voyagez à travers les siècles et découvrez les civilisations, les royaumes et les figures légendaires qui ont façonné l’Afrique.</div>
+      <div class="ap-card"><b>Jouez pour mieux comprendre vos racines :</b> Chaque question est une opportunité unique de réécrire et de s’approprier la grande histoire africaine en vous amusant.</div>
+      <div class="ap-card"><b>Transmettez un héritage inestimable :</b> Participez à la préservation et à la valorisation de notre mémoire collective pour les générations futures.</div>
+      <div class="ap-card"><b>Déconstruisez les préjugés par la connaissance :</b> Armez-vous de faits historiques authentiques pour célébrer la vérité et la profondeur du passé africain.</div>
+      <div class="ap-card"><b>Apprenez, testez et célébrez nos héros :</b> Rendez hommage aux visionnaires, aux souverains et aux résistants qui ont fait la fierté du continent.</div>
+      <div class="ap-card"><b>Faites de chaque quiz une aventure mémorable :</b> Redécouvrez les grands tournants de l’Afrique sous un angle ludique, interactif et captivant.</div>
+      <div class="ap-card"><b>Testez vos connaissances sur l’Afrique tout en vous amusant !</b> Histoire, culture, géographie et musique : relevez le défi CASH APP.</div>
+    </div>
+    <div id="t-info" class="tp" hidden>
+      <div class="ap-card"><b>Infos sur Cash App</b><br>CASH APP est une plateforme pensée pour envoyer et recevoir de l’argent facilement, depuis votre téléphone, en Afrique de l’Ouest.<br><br>Pays disponibles : Sénégal, Côte d’Ivoire, Mali, Bénin, Togo et Burkina Faso.</div>
+    </div>
+    <div id="t-chat" class="tp" hidden>
+      <h2 class="qh" style="margin-bottom:2px">Discussion CASH APP</h2>
+      <p class="eqm" style="margin:0 0 10px">Écrivez à l’équipe CASH APP</p>
+      <div id="cmsgs" class="cmsgs"></div>
+      <p class="eqm" id="cnote"></p>
+      <div class="chatbar cb-fix"><button class="clip" onclick="attach()">📎</button><input id="cin" placeholder="Votre message" onkeydown="if(event.key==='Enter')sendUser()"><button class="csend" onclick="sendUser()">Envoyer</button><input type="file" id="cfile" accept="image/*" hidden></div>
+    </div>
+    <div id="t-trav" class="tp" hidden>
+      <h2 class="qh">Travaux</h2>
+      <div class="ap-card"><div class="qm" id="qmeta"></div><div class="qt" id="qtext"></div><div class="qfb" id="qfb"></div></div>
+      <div id="qopts"></div>
+      <button class="qn" id="qnext" onclick="renderQ()" hidden>Question suivante →</button>
+    </div>
+    <div id="t-eq" class="tp" hidden>
+      <div class="eq-hero"><h2>Mon équipe</h2><p>Apprenons l’Afrique ensemble</p></div>
+      <div class="ap-stats"><div><b id="eq-n">0</b><span>Invités</span></div><div><b id="eq-g">0</b><span>FCFA gagnés</span></div></div>
+      <div class="ap-card eqc"><div class="eqh"><span class="eqi">🔗</span><b>Invite tes camarades</b></div><div class="eqlink" id="eq-link"></div><div class="eqb"><button class="qn" onclick="copyRef()">📋 Copier</button><button class="eqg" onclick="shareRef()">↗ Partager</button></div><p class="eqm" id="eq-m"></p></div>
+      <div class="ap-card eqc"><div class="eqh"><span class="eqi">👥</span><b>Mes invités</b></div><div id="eq-list">Personne n’a encore rejoint avec ton lien.</div><button class="qn" onclick="claimRef()">💰 Collecter mes récompenses</button><p class="eqm" id="eq-c"></p></div>
+      <div class="ap-card"><b>2 500 FCFA par invité(e) !</b> Chaque camarade qui s’inscrit avec ton lien et réussit 5 questions te rapporte 2 500 FCFA. Plus on est nombreux, plus on apprend !</div>
+    </div>
+    <div id="t-hist" class="tp" hidden><h2 class="qh">Historique</h2><div id="hlist"></div></div>
+    <div id="t-inv" class="tp" hidden><div class="ap-card"><b>Investissement</b><br>Cette section sera bientôt disponible.</div></div>
+    <div id="rsheet" hidden>
+      <div class="rs-bg" onclick="closeRetrait()"></div>
+      <div class="rs-box">
+        <h2 class="qh" style="margin:0">Retrait</h2>
+        <p class="eqm" id="rsub" style="margin:2px 0 14px;font-size:19px">Choisis ton pays</p>
+        <div id="rlist"></div><div id="nlist" hidden></div>
+        <button class="rs-close" onclick="closeRetrait()">Fermer</button>
+      </div>
+      
+    </div>
+    <div id="t-prof" class="tp" hidden>
+      <div class="ap-card pf">
+        <div class="pf-h"><div class="pf-av" id="pf-av">?</div><div><small>Nom du compte</small><b id="pf-n"></b></div></div>
+        <p class="pf-i" id="pf-i"></p>
+        <div id="pf-edit" hidden><input id="pf-in" placeholder="Votre nom complet"><p class="eqm" id="pf-m"></p><div class="eqb"><button class="qn" onclick="saveName()">Enregistrer</button><button class="pf-no" onclick="cancelName()">Annuler</button></div></div>
+        <button class="pf-b pf-nm" id="pf-chg" onclick="editName()">Changer de nom</button>
+        <a class="pf-b pf-wa" href="https://whatsapp.com/channel/0029VbEAXeK1SWt1VKyNhG3y" target="_blank" rel="noopener">📢 Rejoindre la chaîne WhatsApp</a>
+        <button class="pf-b pf-tg" id="pf-tg" onclick="openLink('tg')" hidden>📢 Rejoindre la chaîne Telegram</button>
+        <button class="pf-b pf-adm" id="pf-adm" onclick="openAdmin()" hidden>👑 Espace administrateur</button>
+        <button class="pf-b pf-out" onclick="logout()">Se déconnecter</button>
+      </div>
+    </div>
+
+    <nav class="nv">
+      <button data-t="t-home" onclick="tab('t-home')"><span>🏠</span>Accueil</button>
+      <button data-t="t-trav" onclick="tab('t-trav')"><span>💼</span>Travaux</button>
+      <button data-t="t-eq" onclick="tab('t-eq')"><span>👥</span>Équipe</button>
+      <button data-t="t-hist" onclick="tab('t-hist')"><span>🕓</span>Historique</button>
+      <button data-t="t-prof" onclick="tab('t-prof')"><span>👤</span>Profil</button>
+    </nav>
+  </section>
+
+  <section id="admin" hidden>
+    <h2>👑 Administrateur<span id="cnt" hidden>0</span></h2>
+    <div class="ast"><div><b id="st-t">0</b><span>Inscrits au total</span></div><div><b id="st-d">0</b><span>Inscrits aujourd’hui</span></div><div><b id="st-m">0</b><span>Messages (à répondre / total)</span></div></div>
+    <b style="font-size:14px">Inscrits par jour</b>
+    <div id="st-days" class="ast-days"></div>
+    <div class="adt"><button id="adt-u" class="on" onclick="admView('u')">Inscrits</button><button id="adt-c" onclick="admView('c')">💬 Messages <span id="adc-n"></span></button><button id="adt-o" onclick="admView('o')">⚙️ Options</button></div>
+    <div id="list"></div>
+    <div id="adm-opts" hidden>
+      <div class="opt"><div><b>Bonus du jour</b><small>300 – 800 FCFA, une fois par jour</small></div><button class="tg" id="tg-bonus" onclick="toggleFeat('bonus')"></button></div>
+      <div class="opt"><div><b>Travaux (quiz)</b><small>Les questions et les gains par bonne réponse</small></div><button class="tg" id="tg-travaux" onclick="toggleFeat('travaux')"></button></div>
+      <div class="opt"><div><b>Récompenses d’équipe</b><small>Collecte des gains d’invitation</small></div><button class="tg" id="tg-equipe" onclick="toggleFeat('equipe')"></button></div>
+      <div class="opt" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Message automatique</b><small>Envoyé dans la communauté en réponse au 1er message de chaque personne, même si vous n’êtes pas connecté</small></div><button class="tg" id="tg-auto" onclick="toggleAuto()"></button></div><textarea id="auto-text" rows="4" placeholder="Ex : Bienvenue sur CASH APP ! Merci pour votre message, notre équipe vous répondra très bientôt."></textarea><button class="pri" style="margin-top:8px" onclick="saveAuto()">Enregistrer le message</button><p class="eqm" id="auto-m"></p></div>
+    </div>
+    <div id="adm-chats" hidden>
+      <div id="thl"></div>
+      <div id="tht" hidden><button class="back" onclick="closeThread()">← Conversations</button><b id="tht-n"></b><div id="amsgs" class="cmsgs"></div><div class="chatbar"><input id="ain" placeholder="Votre réponse" onkeydown="if(event.key==='Enter')sendAdmin()"><button class="csend" onclick="sendAdmin()">Envoyer</button></div></div>
+    </div>
+    <button class="back" onclick="closeAdmin()">← Retour</button>
+  </section>
+
+  <section id="done" class="ok" hidden>
+    <h2 id="done-t"></h2>
+    <p id="done-p" class="tag"></p>
+    <button class="sec" onclick="show('home')">Retour à l’accueil</button>
+  </section>
+</main>
+<div id="toast" hidden></div>
+<div id="pop" hidden><div class="pbox"><div class="ph"><div class="pe">📢</div><h3>Chaîne WhatsApp CASH APP</h3></div><div class="pb"><h4>Rejoins la chaîne officielle de CASH APP !</h4><p>Reçois les annonces et les nouveautés directement sur WhatsApp.</p><a class="pwa" href="https://whatsapp.com/channel/0029VbEAXeK1SWt1VKyNhG3y" target="_blank" rel="noopener">Rejoindre la chaîne WhatsApp</a><button class="ptg" onclick="openLink('tg')">Rejoindre la chaîne Telegram</button><button class="ppl" onclick="closePop()">Plus tard</button><p class="pn" id="pn"></p></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const FIREBASE_CONFIG={apiKey:"AIzaSyCSbPRnMYxf-An5m_MRSu2PQOhyK-p4FDE",authDomain:"cash-app-e0c11.firebaseapp.com",projectId:"cash-app-e0c11",storageBucket:"cash-app-e0c11.firebasestorage.app",messagingSenderId:"358878728824",appId:"1:358878728824:web:c47e38d9b98473e637d38d"};
+const ADMIN_EMAIL='baudekakpo@gmail.com';
+const COUNTRIES=[
+['🇨🇮','Côte d’Ivoire','+225',['Orange Money','MTN MoMo','Moov Money','Wave']],
+['🇧🇫','Burkina Faso','+226',['Orange Money','Moov Money','Coris Money']],
+['🇧🇯','Bénin','+229',['MTN MoMo','Moov Money','Celtiis Cash']],
+['🇹🇬','Togo','+228',['T-Money','Moov Money']],
+['🇲🇱','Mali','+223',['Orange Money','Moov Money','Wave']],
+['🇸🇳','Sénégal','+221',['Wave','Orange Money','Free Money']],
+['🇨🇲','Cameroun','+237',['Orange Money','MTN MoMo']],
+['🇳🇪','Niger','+227',['Airtel Money','Moov Money','Orange Money']],
+['🇨🇩','Congo-Kinshasa','+243',['Orange Money','Airtel Money','M-Pesa','Africell Money']],
+['🇨🇬','Congo-Brazzaville','+242',['MTN MoMo','Airtel Money']],
+['🇬🇦','Gabon','+241',['Airtel Money','Moov Money']],
+['🇹🇩','Tchad','+235',['Airtel Money','Moov Money']],
+['🇬🇳','Guinée','+224',['Orange Money','MTN MoMo']],
+['🇬🇼','Guinée-Bissau','+245',['Orange Money','MTN MoMo']],
+['🇬🇲','Gambie','+220',['Wave','Africell Money']],
+['🇬🇭','Ghana','+233',['MTN MoMo','Telecel Cash','AirtelTigo Money']]
+];
+
+function makeDb(fs){
+  const wd=r=>({get:async()=>{const s=await r.get();return{exists:s.exists,data:()=>s.data()};},set:d=>r.set(d),delete:()=>r.delete()});
+  const wq=q=>({where:(f,o,v)=>wq(q.where(f,o,v)),orderBy:(f,d)=>wq(q.orderBy(f,d)),onSnapshot:(cb,er)=>q.onSnapshot(s=>cb({size:s.size,docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),er)});
+  return{doc:p=>wd(fs.doc(p)),collection:p=>({...wq(fs.collection(p)),doc:id=>wd(fs.collection(p).doc(id))})};
+}
+</script>
+<script>
+const ids=['home','login','signup','done','admin','app'];
+function show(id){ids.forEach(i=>document.getElementById(i).hidden=i!==id);document.querySelector('.card').dataset.v=id;}
+function eye2(id){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';}
+function chk(){const c=document.getElementById('s-human').checked;document.getElementById('s-btn').disabled=!c;document.getElementById('s-err').textContent=c?'':'Veuillez valider la vérification pour continuer';}
+function dial(){document.getElementById('code').textContent=document.getElementById('s-pays').value||'+';}
+function go(e,type){
+  e.preventDefault();
+  const $=i=>document.getElementById(i).value.trim();
+  if(type==='login'){
+    if(!$('l-id')){document.getElementById('l-err').textContent='Veuillez entrer votre numéro ou email.';return false;}
+    document.getElementById('l-err').textContent='';
+    document.getElementById('done-t').textContent='Bienvenue !';
+    document.getElementById('done-p').textContent='Connexion en cours…';
+  }else{
+    if(!$('s-num')||!$('s-mail')||!$('s-nom')||!$('s-pre')){document.getElementById('s-err').textContent='Veuillez remplir tous les champs.';return false;}
+    if(!/^\S+@\S+\.\S+$/.test($('s-mail'))){document.getElementById('s-err').textContent='Adresse email invalide.';return false;}
+    document.getElementById('s-err').textContent='';
+    document.getElementById('done-t').textContent='Compte créé !';
+    document.getElementById('done-p').textContent='Bienvenue '+$('s-pre')+' '+$('s-nom')+'.';
+  }
+  show('done');return false;
+}
+let db=null,uid=null,unsub=null;
+let auth=null;
+try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=makeDb(firebase.firestore());}catch(e){}
+if(auth)auth.onAuthStateChanged(u=>{uid=u?u.uid:null;document.getElementById('adm').hidden=!(u&&u.email===ADMIN_EMAIL);if(u&&!appOpen)autoLogin();});
+if(!db)document.getElementById('stat').textContent='Service indisponible.';
+function err(t,m){document.getElementById(t==='login'?'l-err':'s-err').textContent=m;}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid+':'+s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function go2(e,type){
+  e.preventDefault();
+  const v=i=>document.getElementById(i).value.trim();
+  if(!db||!auth){err(type,'Service indisponible.');return false;}
+  try{
+    if(type==='signup'){
+      if(!v('s-num')||!v('s-mail')||!v('s-nom')||!v('s-pays')){err(type,'Veuillez remplir tous les champs.');return false;}
+      if(v('s-pw')!==document.getElementById('s-pw2').value){err(type,'Les mots de passe ne correspondent pas.');return false;}
+      if(!document.getElementById('s-human').checked){err(type,'Veuillez valider la vérification.');return false;}
+      if(v('s-pw').length<6){err(type,'Le mot de passe doit contenir au moins 6 caractères.');return false;}
+      if(!/^\S+@\S+\.\S+$/.test(v('s-mail'))){err(type,'Adresse email invalide.');return false;}
+      const cred=await auth.createUserWithEmailAndPassword(v('s-mail').toLowerCase(),v('s-pw'));uid=cred.user.uid;
+      const sel=document.getElementById('s-pays');
+      const pp=v('s-nom').split(/\s+/);const rec={nom:pp.slice(1).join(' '),prenom:pp[0],email:v('s-mail').toLowerCase(),numero:sel.value+' '+v('s-num'),pays:sel.options[sel.selectedIndex].text,createdAt:Date.now(),ref:refId()};
+      await db.doc('signups/'+uid).set(rec);
+      if(rec.ref)await db.doc('invites/'+uid).set({ref:rec.ref,nom:rec.prenom||'',qok:0});
+      await db.collection('data/users/'+uid).doc('profile').set(rec);
+      err(type,'');
+      document.getElementById('done-t').textContent='Compte créé !';
+      document.getElementById('done-p').textContent='Bienvenue '+rec.prenom+' '+rec.nom+'.';
+    }else{
+      const id=v('l-id').toLowerCase();
+      if(!id||!v('l-pw')){err(type,'Entrez votre email et votre mot de passe.');return false;}
+      let cr;try{cr=await auth.signInWithEmailAndPassword(id,v('l-pw'));}catch(e){err(type,'Email ou mot de passe incorrect.');return false;}
+      uid=cr.user.uid;
+      const s=await db.collection('data/users/'+uid).doc('profile').get();
+      const p=s.exists?s.data():null;
+      if(!p){err(type,'Aucun compte trouvé. Créez un compte.');return false;}
+      err(type,'');
+      document.getElementById('adm').hidden=cr.user.email!==ADMIN_EMAIL;
+      openApp(p);return false;
+    }
+    show('done');
+  }catch(x){err(type,x&&x.code==='auth/email-already-in-use'?'Cet email est déjà utilisé. Connectez-vous.':'Erreur, réessayez.');}
+  return false;
+}
+function openApp(p,quiet){appOpen=true;
+  const nm=((p.prenom||'')+' '+(p.nom||'')).trim();
+  document.getElementById('av').textContent=(nm.charAt(0)||'?').toUpperCase();
+  document.getElementById('hn').textContent=nm;
+  renderProfile(p);
+  me=p;renderBonus();renderQ();startEq();watchSettings();startChatWatch();tab('t-home');show('app');if(!quiet)showPop();
+}
+let me=null;
+function today(){return new Date().toISOString().slice(0,10);}
+function renderBonus(){
+  renderHist();
+  const done=me&&me.lastBonus===today();
+  const pt=(me&&me.points)||0;document.getElementById('bal').textContent=hid?'••••':pt.toLocaleString('fr-FR');document.getElementById('pts').textContent=(me&&me.qok)||0;
+  document.getElementById('days').textContent=((me&&me.points)||0).toLocaleString('fr-FR');
+  document.getElementById('bbtn').disabled=false;
+  document.getElementById('bbtn').textContent='Collecter';
+  document.getElementById('bsub').textContent=featOn('bonus')?'300 – 800 FCFA · une fois par jour':'Bonus désactivé pour le moment';document.getElementById('bbtn').style.opacity=featOn('bonus')?'1':'.55';
+}
+async function collect(){
+  if(!db||!uid||!me)return;
+  if(!featOn('bonus')){toast('Le bonus du jour est désactivé pour le moment.');return;}
+  if(me.lastBonus===today()){toast('Bonus déjà collecté aujourd’hui. Reviens demain !');return;}
+  const btn=document.getElementById('bbtn');btn.disabled=true;
+  try{
+    const ref=db.collection('data/users/'+uid).doc('profile');
+    const fresh=(await ref.get()).data();
+    if(fresh.lastBonus===today()){me=fresh;renderBonus();toast('Bonus déjà collecté aujourd’hui. Reviens demain !');return;}
+    const gain=300+Math.floor(Math.random()*501);
+    const upd={...fresh,points:(fresh.points||0)+gain,days:(fresh.days||0)+1,lastBonus:today(),hist:[{t:'Bonus du jour',d:Date.now(),g:gain}].concat(fresh.hist||[]).slice(0,50)};
+    await ref.set(upd);
+    const {mdp,...pub}=upd;
+    await db.doc('signups/'+uid).set(pub);
+    me=upd;renderBonus();
+    toast('+'+gain+' FCFA ajoutés à ton solde !');
+  }catch(x){btn.disabled=false;toast('Erreur, réessayez.');}
+}
+const QS=[
+{q:'Quelle est la capitale du Sénégal ?',o:['Dakar','Thiès','Saint-Louis'],a:0},
+{q:'Quel est le plus long fleuve d’Afrique ?',o:['Le Niger','Le Nil','Le Congo'],a:1},
+{q:'En quelle année le Ghana est-il devenu indépendant ?',o:['1963','1960','1957'],a:2},
+{q:'Quelle est la capitale du Burkina Faso ?',o:['Bobo-Dioulasso','Ouagadougou','Koudougou'],a:1},
+{q:'Qui fut le premier président de la Côte d’Ivoire ?',o:['Félix Houphouët-Boigny','Laurent Gbagbo','Henri Konan Bédié'],a:0},
+{q:'Quel est le pays le plus peuplé d’Afrique ?',o:['Éthiopie','Égypte','Nigeria'],a:2},
+{q:'Quelle monnaie est utilisée au Mali, au Sénégal et au Bénin ?',o:['Le franc CFA','Le naira','Le cedi'],a:0},
+{q:'Quel est le plus grand désert chaud du monde ?',o:['Le Kalahari','Le Sahara','Le Namib'],a:1},
+{q:'Quel était l’ancien nom du Bénin avant 1975 ?',o:['Haute-Volta','Gold Coast','Dahomey'],a:2},
+{q:'Thomas Sankara a dirigé quel pays ?',o:['Le Burkina Faso','Le Mali','Le Niger'],a:0},
+{q:'Quel empereur du Mali est célèbre pour son pèlerinage à La Mecque en 1324 ?',o:['Soundiata Keïta','Mansa Moussa','Askia Mohammed'],a:1},
+{q:'Quelle est la plus haute montagne d’Afrique ?',o:['Le mont Kenya','Le mont Cameroun','Le Kilimandjaro'],a:2},
+{q:'Dans quel pays se trouve la ville de Tombouctou ?',o:['Le Mali','Le Niger','La Mauritanie'],a:0},
+{q:'Combien de pays compte l’Afrique ?',o:['48','54','60'],a:1},
+{q:'Quel est le plus grand lac d’Afrique ?',o:['Le lac Tanganyika','Le lac Malawi','Le lac Victoria'],a:2}
+];
+function renderHist(){
+  const box=document.getElementById('hlist');box.textContent='';
+  const h=(me&&me.hist)||[];
+  if(!h.length){const c=document.createElement('div');c.className='ap-card';c.textContent='Aucune activité pour le moment.';box.append(c);return;}
+  const wrap=document.createElement('div');wrap.className='hc';box.append(wrap);
+  h.filter(x=>x.g>0).forEach(x=>{
+    const r=document.createElement('div');r.className='hr';
+    const l=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');
+    b.textContent=/^Bonus/.test(x.t)?'Bonus du jour':/^Récompense/.test(x.t)?'Récompense équipe':'Bonne réponse';s.textContent=new Date(x.d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});l.append(b,s);
+    const g=document.createElement('span');g.className=x.g?'gp':'gz';g.textContent='+'+x.g+' FCFA';
+    r.append(l,g);wrap.append(r);
+  });
+}
+function qc(m){return m&&m.qDate===today()?(m.qCount||0):0;}
+let qLock=false;
+function renderQ(){
+  qLock=false;
+  const qi=(me&&me.qi)||0,opts=document.getElementById('qopts');
+  opts.textContent='';document.getElementById('qnext').hidden=true;document.getElementById('qfb').className='qfb';document.getElementById('qfb').textContent='';
+  if(!featOn('travaux')){document.getElementById('qmeta').textContent='Travaux désactivés';document.getElementById('qtext').textContent='Les travaux sont désactivés pour le moment. Reviens plus tard.';return;}
+  if(qc(me)>=QS.length){
+    document.getElementById('qmeta').textContent='Limite du jour atteinte ('+QS.length+'/'+QS.length+')';
+    document.getElementById('qtext').textContent='Tu as répondu à tes '+QS.length+' questions du jour. Reviens demain pour gagner encore !';
+    return;
+  }
+  const Q=QS[qc(me)];
+  document.getElementById('qmeta').textContent='Question '+(qc(me)+1)+' sur '+QS.length+' · 500 FCFA si c’est juste';
+  document.getElementById('qtext').textContent=Q.q;
+  Q.o.forEach((t,i)=>{
+    const b=document.createElement('button');b.className='qo';b.textContent='ABC'[i]+'. '+t;
+    b.onclick=()=>answer(i);opts.append(b);
+  });
+}
+let saveChain=Promise.resolve();
+function persist(upd){
+  saveChain=saveChain.then(async()=>{
+    await db.collection('data/users/'+uid).doc('profile').set(upd);
+    const {mdp,...pub}=upd;
+    await db.doc('signups/'+uid).set(pub);
+    if(upd.ref)await db.doc('invites/'+uid).set({ref:upd.ref,nom:upd.prenom||'',qok:upd.qok||0});
+  }).catch(()=>{toast('Connexion faible : vérifie ta connexion');});
+}
+function answer(i){
+  if(qLock||!db||!uid||!me)return;
+  if(!featOn('travaux'))return;
+  qLock=true;
+  const qi=me.qi||0,Q=QS[qc(me)],ok=i===Q.a;
+  const upd={...me,qi:qi+1,qDate:today(),qCount:qc(me)+1,qok:(me.qok||0)+(ok?1:0),points:(me.points||0)+(ok?500:0),hist:[{t:'Travaux · Question '+(qi+1),d:Date.now(),g:ok?500:0}].concat(me.hist||[]).slice(0,50)};
+  me=upd;renderBonus();
+  const bs=document.querySelectorAll('#qopts .qo');
+  bs.forEach((b,k)=>{b.disabled=true;if(k===Q.a)b.classList.add('ok');else if(k===i)b.classList.add('no');else b.classList.add('dim');});
+  const fb=document.getElementById('qfb');fb.className='qfb '+(ok?'g':'r');
+  fb.textContent=ok?'Bonne réponse ! Tu connais bien l’Afrique, +500 FCFA 👏':'Raté ! Pas de gain pour cette question. La bonne réponse : '+Q.o[Q.a]+'.';
+  const nx=document.getElementById('qnext');nx.textContent='Question suivante';nx.hidden=false;
+  persist(upd);
+}
+let chUnsub=null,admChUnsub=null,chThreads=[],curTh=null,thUnsub=null;
+function renderMsgs(list,boxId,mine){
+  const box=document.getElementById(boxId);box.textContent='';
+  list.forEach(m=>{
+    const d=document.createElement('div');d.className='cm '+(m.from===mine?'me':'ot');
+    if(m.img&&(m.img.startsWith('/_blob/')||m.img.startsWith('https://'))){const i=document.createElement('img');i.src=m.img;d.append(i);}
+    if(m.text){const p=document.createElement('div');p.textContent=m.text;d.append(p);}
+    const t=document.createElement('small');
+    t.textContent=(m.from==='admin'&&mine!=='admin'?'Équipe CASH APP · ':'')+new Date(m.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    d.append(t);box.append(d);
+  });
+  if(!list.length){const e=document.createElement('p');e.className='eqm';e.textContent='Aucun message pour le moment.';box.append(e);}
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function openChat(){
+  tab('t-chat');markSeen();
+  if(chUnsub||!db||!uid)return;
+  chUnsub=db.collection('chats/'+uid+'/msgs').orderBy('t').onSnapshot(s=>renderMsgs(s.docs.map(d=>d.data()),'cmsgs','user'),()=>{});
+}
+async function sendMsg(u,from,inputId,img,nom){
+  if(!db||!u)return;
+  const inp=document.getElementById(inputId),text=inp.value.trim();
+  if(!text&&!img)return;
+  const t=Date.now(),msg={from,t};
+  if(text)msg.text=text.slice(0,1000);
+  if(img)msg.img=img;
+  inp.value='';
+  try{
+    await db.doc('chats/'+u+'/msgs/'+t+'-'+Math.random().toString(36).slice(2,6)).set(msg);
+    const nm=from==='user'?((me&&((me.prenom||'')+' '+(me.nom||'')).trim())||'Utilisateur'):(nom||'');
+    await db.doc('chats/'+u).set({nom:nm,last:text||'📎 Image',t,from});
+    if(from==='user'&&msgsLoaded&&allMsgCount===0&&AUTO.on&&AUTO.text){
+      allMsgCount=1;
+      await db.doc('chats/'+u+'/msgs/'+(t+1)+'-auto').set({from:'admin',auto:true,text:AUTO.text,t:t+1});
+    }
+  }catch(e){inp.value=text;}
+}
+function sendUser(){sendMsg(uid,'user','cin');}
+function attach(){
+  const f=document.getElementById('cfile');f.value='';
+  f.onchange=async()=>{
+    const file=f.files[0],n=document.getElementById('cnote');if(!file)return;
+    try{
+      const a=null;
+      if(!a){n.textContent='Pièces jointes indisponibles.';return;}
+      n.textContent='Envoi…';const r=await a.upload(file);n.textContent='';
+      await sendMsg(uid,'user','cin',r.url);
+    }catch(e){n.textContent='Envoi impossible.';}
+  };
+  f.click();
+}
+function admView(v){
+  document.getElementById('list').hidden=v!=='u';document.getElementById('adm-chats').hidden=v!=='c';document.getElementById('adm-opts').hidden=v!=='o';
+  document.getElementById('adt-u').classList.toggle('on',v==='u');document.getElementById('adt-c').classList.toggle('on',v==='c');document.getElementById('adt-o').classList.toggle('on',v==='o');
+}
+function startAdminChats(){
+  if(admChUnsub||!db)return;
+  admChUnsub=db.collection('chats').onSnapshot(s=>{
+    chThreads=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));
+    const n=chThreads.filter(x=>x.from==='user').length;
+    document.getElementById('adc-n').textContent=n?'('+n+')':'';renderStats();
+    renderThreads();
+  },()=>{});
+}
+function renderThreads(){
+  const box=document.getElementById('thl');box.textContent='';
+  if(!chThreads.length){box.textContent='Aucune conversation.';return;}
+  chThreads.forEach(x=>{
+    const el=document.createElement('div');el.className='row';el.style.cursor='pointer';
+    const n=document.createElement('b');n.textContent=x.nom||'Utilisateur';
+    const l=document.createElement('div');l.textContent=(x.from==='user'?'● À répondre · ':'')+(x.last||'');
+    el.append(n,l);el.onclick=()=>openThread(x);box.append(el);
+  });
+}
+function openThread(x){
+  curTh=x;document.getElementById('thl').hidden=true;document.getElementById('tht').hidden=false;
+  document.getElementById('tht-n').textContent=x.nom||'Utilisateur';
+  if(thUnsub)thUnsub();
+  thUnsub=db.collection('chats/'+x.id+'/msgs').orderBy('t').onSnapshot(s=>renderMsgs(s.docs.map(d=>d.data()),'amsgs','admin'),()=>{});
+}
+function closeThread(){if(thUnsub){thUnsub();thUnsub=null;}curTh=null;document.getElementById('tht').hidden=true;document.getElementById('thl').hidden=false;}
+function sendAdmin(){if(curTh)sendMsg(curTh.id,'admin','ain',null,curTh.nom);}
+const FLAGS=Object.fromEntries(COUNTRIES.map(c=>[c[1],c[0]]));
+function renderProfile(p){
+  const nm=((p.prenom||'')+' '+(p.nom||'')).trim();
+  document.getElementById('pf-av').textContent=(nm.charAt(0)||'?').toUpperCase();
+  document.getElementById('pf-n').textContent=nm;
+  document.getElementById('pf-i').textContent=(FLAGS[p.pays]?FLAGS[p.pays]+' ':'')+p.pays+' · '+p.email+' · '+String(p.numero||'').replace(/^\+\d+\s*/,'');
+  document.getElementById('pf-tg').hidden=!LINKS.tg;
+  const ia=!!(auth&&auth.currentUser&&auth.currentUser.email===ADMIN_EMAIL);document.getElementById('pf-adm').hidden=!ia;
+  document.getElementById('pf-edit').hidden=true;document.getElementById('pf-chg').hidden=false;
+}
+function editName(){
+  document.getElementById('pf-in').value=((me.prenom||'')+' '+(me.nom||'')).trim();
+  document.getElementById('pf-m').textContent='';
+  document.getElementById('pf-edit').hidden=false;document.getElementById('pf-chg').hidden=true;
+}
+function cancelName(){document.getElementById('pf-edit').hidden=true;document.getElementById('pf-chg').hidden=false;}
+async function saveName(){
+  const v=document.getElementById('pf-in').value.trim().replace(/\s+/g,' '),m=document.getElementById('pf-m');
+  if(v.length<2){m.textContent='Entrez un nom valide.';return;}
+  if(!db||!uid)return;
+  try{
+    const ref=db.collection('data/users/'+uid).doc('profile');
+    const fresh=(await ref.get()).data(),pp=v.split(' ');
+    const upd={...fresh,prenom:pp[0],nom:pp.slice(1).join(' ')};
+    await ref.set(upd);
+    const {mdp,...pub}=upd;
+    await db.doc('signups/'+uid).set(pub);
+    if(upd.ref)await db.doc('invites/'+uid).set({ref:upd.ref,nom:upd.prenom,qok:upd.qok||0});
+    me=upd;renderProfile(me);
+    document.getElementById('av').textContent=v.charAt(0).toUpperCase();document.getElementById('hn').textContent=v;
+  }catch(e){m.textContent='Erreur, réessayez.';}
+}
+const RC=COUNTRIES.map(c=>[c[0],c[1]]);
+(function(){
+  const box=document.getElementById('rlist');
+  RC.forEach(([f,n])=>{
+    const b=document.createElement('button');b.className='rc';b.textContent=f+' '+n;
+    b.onclick=()=>{
+      document.querySelectorAll('.rc').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');showNets(n);return;
+      const m=document.getElementById('rmsg');m.textContent='';
+      const t=document.createElement('b');t.textContent='Retrait · '+n;
+      m.append(t,document.createElement('br'),document.createTextNode('Mode entraînement : aucun retrait réel n’est possible pour le moment.'));
+      m.hidden=false;window.scrollTo(0,0);
+    };
+    box.append(b);
+  });
+})();
+let toastT=null;
+function openRetrait(){resetRetrait();document.querySelectorAll('.rc').forEach(x=>x.classList.remove('sel'));document.getElementById('toast').hidden=true;document.getElementById('rsheet').hidden=false;}
+function closeRetrait(){document.getElementById('rsheet').hidden=true;}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true;},3000);}
+const NETS=Object.fromEntries(COUNTRIES.map(c=>[c[1],c[3]]));
+function showNets(country){
+  document.getElementById('rlist').hidden=true;
+  const box=document.getElementById('nlist');box.textContent='';box.hidden=false;
+  document.getElementById('rsub').textContent='Choisis ton réseau · '+country;
+  (NETS[country]||[]).forEach(n=>{const b=document.createElement('button');b.className='rc';b.textContent=n;b.onclick=()=>goChat(country,n);box.append(b);});
+  const back=document.createElement('button');back.className='rs-close';back.textContent='← Changer de pays';back.onclick=resetRetrait;box.append(back);
+}
+function resetRetrait(){
+  document.getElementById('rlist').hidden=false;document.getElementById('nlist').hidden=true;
+  document.getElementById('rsub').textContent='Choisis ton pays';
+  document.querySelectorAll('.rc').forEach(x=>x.classList.remove('sel'));
+}
+function goChat(country,net){
+  closeRetrait();resetRetrait();openChat();
+  const i=document.getElementById('cin');i.value='Bonjour, je souhaite faire un retrait via '+net+' ('+country+').';i.focus();
+}
+let FEAT={bonus:true,travaux:true,equipe:true},setUnsub=null,lastTrav=true;
+function featOn(k){return FEAT[k]!==false;}
+function renderOpts(){['bonus','travaux','equipe'].forEach(k=>{const e=document.getElementById('tg-'+k);if(e)e.classList.toggle('on',featOn(k));});}
+function watchSettings(){
+  if(setUnsub||!db)return;
+  setUnsub=db.collection('settings').onSnapshot(s=>{
+    const a=s.docs.find(x=>x.id==='autoreply');AUTO=a?{on:false,text:'',...a.data()}:{on:false,text:''};renderAuto();
+    const d=s.docs.find(x=>x.id==='features');
+    FEAT={bonus:true,travaux:true,equipe:true,...(d?d.data():{})};
+    renderOpts();renderBonus();
+    const t=featOn('travaux');if(t!==lastTrav){lastTrav=t;renderQ();}
+  },()=>{});
+}
+async function toggleFeat(k){
+  if(!db)return;
+  const next={...FEAT,[k]:!featOn(k)};
+  try{await db.doc('settings/features').set(next);FEAT=next;renderOpts();toast(next[k]?'Option activée':'Option désactivée');}
+  catch(e){toast('Erreur, réessayez.');}
+}
+let admSig=[];
+function renderStats(){
+  const key=d=>new Date(d).toDateString();
+  const today=admSig.filter(r=>r.createdAt&&key(r.createdAt)===new Date().toDateString()).length;
+  document.getElementById('st-t').textContent=admSig.length;
+  document.getElementById('st-d').textContent=today;
+  document.getElementById('st-m').textContent=chThreads.filter(x=>x.from==='user').length+' / '+chThreads.length;
+  const box=document.getElementById('st-days');box.textContent='';
+  for(let i=0;i<7;i++){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const c=admSig.filter(r=>r.createdAt&&key(r.createdAt)===d.toDateString()).length;
+    const row=document.createElement('div');row.className='sd';
+    const a=document.createElement('span');a.textContent=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});a.style.fontSize='14px';
+    const b=document.createElement('b');b.textContent=c;b.style.fontSize='15px';b.style.color='inherit';
+    row.append(a,b);box.append(row);
+  }
+}
+let chatSeen=0,chatOpen=false,chatWatchUnsub=null,adminMsgs=[];
+function startChatWatch(){
+  if(chatWatchUnsub||!db||!uid)return;
+  db.collection('data/users/'+uid).doc('chatseen').get().then(s=>{chatSeen=s.exists?(s.data().t||0):0;}).catch(()=>{}).then(()=>{
+    chatWatchUnsub=db.collection('chats/'+uid+'/msgs').orderBy('t').onSnapshot(s=>{
+      allMsgCount=s.size;msgsLoaded=true;
+      adminMsgs=s.docs.map(d=>d.data()).filter(m=>m.from==='admin');
+      if(chatOpen)markSeen();else renderBadge();
+    },()=>{});
+  });
+}
+function renderBadge(){
+  const n=adminMsgs.filter(m=>(m.t||0)>chatSeen).length;
+  const b=document.getElementById('bdg'),bn=document.getElementById('msgbn');
+  if(b){b.textContent=n;b.hidden=!n;}
+  if(bn){bn.hidden=!n;document.getElementById('msgn').textContent=n===1?'1 nouveau message de l’équipe':n+' nouveaux messages de l’équipe';}
+}
+function markSeen(){
+  if(!uid||!db)return;
+  const last=adminMsgs.reduce((m,x)=>Math.max(m,x.t||0),0);
+  if(last>chatSeen){chatSeen=last;db.collection('data/users/'+uid).doc('chatseen').set({t:chatSeen}).catch(()=>{});}
+  renderBadge();
+}
+let AUTO={on:false,text:''},allMsgCount=0,msgsLoaded=false;
+function renderAuto(){
+  const t=document.getElementById('tg-auto');if(t)t.classList.toggle('on',!!AUTO.on);
+  const x=document.getElementById('auto-text');if(x&&document.activeElement!==x)x.value=AUTO.text||'';
+}
+async function toggleAuto(){
+  const next={...AUTO,on:!AUTO.on};
+  try{await db.doc('settings/autoreply').set(next);AUTO=next;renderAuto();toast(next.on?'Message automatique activé':'Message automatique désactivé');}catch(e){toast('Erreur, réessayez.');}
+}
+async function saveAuto(){
+  const m=document.getElementById('auto-m'),text=document.getElementById('auto-text').value.trim().slice(0,1000);
+  if(!text){m.textContent='Écrivez un message.';return;}
+  const next={...AUTO,text};
+  try{await db.doc('settings/autoreply').set(next);AUTO=next;m.textContent='Message enregistré.';}catch(e){m.textContent='Erreur, réessayez.';}
+}
+(function(){
+  const sel=document.getElementById('s-pays');
+  COUNTRIES.forEach(c=>{const o=document.createElement('option');o.value=c[2];o.textContent=c[1];sel.append(o);});
+})();
+let appOpen=false;
+async function autoLogin(){
+  try{
+    const s=await db.collection('data/users/'+uid).doc('profile').get();
+    if(!s.exists||appOpen)return;
+    openApp(s.data(),true);
+    let t=null;try{t=sessionStorage.getItem('cash_tab');}catch(e){}
+    if(t==='t-chat')openChat();else if(t&&t!=='t-home'&&document.getElementById(t))tab(t);
+  }catch(e){}
+}
+async function logout(){
+  try{await auth.signOut();}catch(e){}
+  try{sessionStorage.removeItem('cash_tab');}catch(e){}
+  location.reload();
+}
+const ART=location.origin+location.pathname;
+let eqUnsub=null,eqInv=[];
+function refId(){const m=/^#r-([A-Za-z0-9_-]+)$/.exec(location.hash||'');return(m&&m[1]!==uid)?m[1]:'';}
+function refLink(){return ART+'#r-'+uid;}
+function startEq(){
+  document.getElementById('eq-link').textContent=refLink();
+  if(eqUnsub||!db)return;
+  eqUnsub=db.collection('invites').where('ref','==',uid).onSnapshot(snap=>{eqInv=snap.docs.map(d=>({id:d.id,...d.data()}));renderEq();},()=>{});
+}
+function renderEq(){
+  const cl=(me&&me.claimed)||[];
+  document.getElementById('eq-n').textContent=eqInv.length;
+  document.getElementById('eq-g').textContent=(cl.length*2500).toLocaleString('fr-FR');
+  const box=document.getElementById('eq-list');box.textContent='';
+  if(!eqInv.length){box.textContent='Personne n’a encore rejoint avec ton lien.';return;}
+  eqInv.forEach(x=>{
+    const r=document.createElement('div');r.className='hr';
+    const l=document.createElement('b');l.style.fontWeight='400';l.textContent=x.nom||'Camarade';
+    const s=document.createElement('span'),q=x.qok||0;
+    s.className=q>=5?'gp':'gz';
+    s.textContent=cl.includes(x.id)?'Collecté':(q>=5?'+2 500 FCFA':Math.min(q,5)+'/5');
+    r.append(l,s);box.append(r);
+  });
+}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>true,()=>false);}catch(e){}return Promise.resolve(false);}
+async function copyRef(){const ok=await copyText(refLink());document.getElementById('eq-m').textContent=ok?'Lien copié !':'Copie impossible : sélectionne le lien et copie-le.';}
+async function shareRef(){
+  try{if(navigator.share){await navigator.share({title:'CASH APP',text:'Rejoins-moi sur CASH APP : '+refLink()});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  copyRef();
+}
+async function claimRef(){
+  const m=document.getElementById('eq-c');if(!featOn('equipe')){m.textContent='Les récompenses d’équipe sont désactivées pour le moment.';return;}
+  if(!db||!uid||!me)return;
+  try{
+    const ref=db.collection('data/users/'+uid).doc('profile');
+    const fresh=(await ref.get()).data(),cl=fresh.claimed||[];
+    const todo=eqInv.filter(x=>(x.qok||0)>=5&&!cl.includes(x.id));
+    if(!todo.length){m.textContent='Aucune récompense à collecter pour le moment.';return;}
+    const gain=todo.length*2500;
+    const upd={...fresh,points:(fresh.points||0)+gain,claimed:cl.concat(todo.map(x=>x.id)),hist:[{t:'Récompense équipe',d:Date.now(),g:gain}].concat(fresh.hist||[]).slice(0,50)};
+    await ref.set(upd);
+    const {mdp,...pub}=upd;
+    await db.doc('signups/'+uid).set(pub);
+    me=upd;renderBonus();renderEq();
+    m.textContent='+'+gain.toLocaleString('fr-FR')+' FCFA collectés !';
+  }catch(x){m.textContent='Erreur, réessayez.';}
+}
+const LINKS={wa:'https://whatsapp.com/channel/0029VbEAXeK1SWt1VKyNhG3y',tg:''};
+function showPop(){document.querySelector('.ptg').hidden=!LINKS.tg;document.getElementById('pn').textContent='';document.getElementById('pop').hidden=false;}
+function closePop(){document.getElementById('pop').hidden=true;}
+function openLink(k){if(!LINKS[k]){document.getElementById('pn').textContent='Lien bientôt disponible.';return;}window.open(LINKS[k],'_blank','noopener');}
+let hid=false;function eye(){hid=!hid;renderBonus();}
+function tab(id){
+  chatOpen=(id==='t-chat');
+  try{sessionStorage.setItem('cash_tab',id);}catch(e){}
+  document.querySelector('.ap-top').hidden=id!=='t-home';document.querySelector('.ap-bal').hidden=id!=='t-home';
+  document.querySelectorAll('.tp').forEach(e=>e.hidden=e.id!==id);
+  document.querySelectorAll('.nv button').forEach(b=>b.classList.toggle('on',b.dataset.t===(id==='t-chat'?'t-home':id)));
+}
+let admSnap=null;
+function drawUsers(){
+  if(!admSnap)return;
+  const box=document.getElementById('list');box.textContent='';
+  admSnap.docs.forEach(d=>{
+    const r=d.data(),el=document.createElement('div');el.className='row';
+    const n=document.createElement('b');n.textContent=r.prenom+' '+r.nom;
+    const t=document.createElement('div');t.textContent=r.email+' · '+r.numero+' · '+r.pays+' · '+(r.points||0)+' FCFA';
+    const b=document.createElement('button');b.textContent='Supprimer';
+    b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Confirmer ?';}else{db.doc('signups/'+d.id).delete();}};
+    el.append(n,t,b);box.append(el);
+  });
+}
+function openAdmin(){
+  show('admin');admView('u');startAdminChats();
+  if(!db)return;
+  if(unsub)return;
+  unsub=db.collection('signups').orderBy('createdAt','desc').onSnapshot(snap=>{
+    document.getElementById('cnt').textContent=snap.size;admSig=snap.docs.map(d=>d.data());renderStats();
+    admSnap=snap;drawUsers();
+  },()=>{document.getElementById('list').textContent='Accès refusé.';});
+}
+function closeAdmin(){if(unsub){unsub();unsub=null;}show(appOpen?'app':'home');}
+</script>
+</body>
+</html>
